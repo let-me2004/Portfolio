@@ -290,14 +290,14 @@ const TiltCard = ({ project, index }) => {
           e.preventDefault();
           window.dispatchEvent(new CustomEvent('triggerLinkTransition', { detail: project.link }));
         }}
-        className="w-full max-w-6xl group relative cursor-pointer flex flex-col md:flex-row items-center gap-12 mt-24 md:mt-40 p-6 md:p-12 md:pl-16"
+        className="w-full max-w-6xl group relative cursor-pointer flex flex-col lg:flex-row items-center gap-12 mt-24 md:mt-40 p-6 md:p-12 md:pl-16"
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
         {/* The Architectural Tech Border */}
-        <div className="absolute inset-0 pointer-events-none hidden md:block z-0">
+        <div className="absolute inset-0 pointer-events-none hidden lg:block z-0">
           {/* Main Rectangle (Bottom and Right edges only) */}
           <div className="absolute top-0 bottom-0 left-8 right-0 border-r border-b border-black/80 group-hover:border-black transition-colors"></div>
           
@@ -322,7 +322,7 @@ const TiltCard = ({ project, index }) => {
         </div>
 
         {/* Text Side */}
-        <div className="flex-1 z-10 w-full mb-12 md:mb-0">
+        <div className="flex-1 z-10 w-full mb-12 lg:mb-0">
           <span className="text-gray-400 uppercase tracking-widest text-sm font-bold mb-4 block">
             0{index + 1} // {project.category}
           </span>
@@ -331,7 +331,7 @@ const TiltCard = ({ project, index }) => {
           </h3>
           
           {/* Arrow Button (Centered perfectly inside the -left-12 notch) */}
-          <div className="mt-8 md:absolute md:bottom-[4.5rem] md:-left-2 w-12 h-12 md:w-16 md:h-16 rounded-full border border-black/20 md:border-black/80 flex items-center justify-center group-hover:bg-black group-hover:border-black group-hover:text-white transition-all duration-500 transform group-hover:-rotate-45 bg-[#f8f8f8]">
+          <div className="mt-8 lg:absolute lg:bottom-[4.5rem] lg:-left-2 w-12 h-12 md:w-16 md:h-16 rounded-full border border-black/20 md:border-black/80 flex items-center justify-center group-hover:bg-black group-hover:border-black group-hover:text-white transition-all duration-500 transform group-hover:-rotate-45 bg-[#f8f8f8]">
             <ArrowUpRight size={24} strokeWidth={2} />
           </div>
         </div>
@@ -563,10 +563,10 @@ const ExperienceSection = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col gap-32 md:gap-48 mt-8">
           {experienceData.map((section, idx) => (
-            <div key={idx} className="flex flex-col md:flex-row gap-12 md:gap-24 relative">
+            <div key={idx} className="flex flex-col lg:flex-row gap-12 lg:gap-24 relative">
               {/* Left Column: Sticky Category Title */}
-              <div className="md:w-1/3">
-                <div className="md:sticky md:top-64 exp-category">
+              <div className="lg:w-1/3">
+                <div className="lg:sticky lg:top-64 exp-category">
                   <h3 className="text-3xl md:text-5xl font-bold uppercase tracking-tight text-white/90">
                     {section.category}
                   </h3>
@@ -575,11 +575,11 @@ const ExperienceSection = () => {
               </div>
 
               {/* Right Column: Scrolling Items */}
-              <div className="md:w-2/3 flex flex-col gap-16 md:gap-24">
+              <div className="lg:w-2/3 flex flex-col gap-16 md:gap-24">
                 {section.items.map((item, i) => (
                   <div key={i} className="group cursor-default relative exp-item">
-                    <div className="absolute -left-8 top-2 w-2 h-2 rounded-full bg-white/20 group-hover:bg-white transition-colors duration-300 hidden md:block"></div>
-                    <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-4 gap-2 md:gap-0">
+                    <div className="absolute -left-8 top-2 w-2 h-2 rounded-full bg-white/20 group-hover:bg-white transition-colors duration-300 hidden lg:block"></div>
+                    <div className="flex flex-col lg:flex-row lg:items-baseline justify-between mb-4 gap-2 lg:gap-0">
                       <h4 className="text-2xl md:text-3xl font-bold uppercase tracking-wide group-hover:text-gray-300 transition-colors">
                         {item.title}
                       </h4>
@@ -891,7 +891,7 @@ function App() {
             
             {/* Center Content (Takes available space and centers vertically) */}
             <div className="flex-1 flex flex-col justify-center">
-              <div className="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-0">
+              <div className="flex flex-col lg:flex-row justify-between items-center gap-8 lg:gap-0">
                 {/* Huge Name */}
                 <h1 className="hero-left text-[14vw] md:text-[10vw] font-black uppercase tracking-tighter leading-[0.85] text-black">
                   <SquigglyHoverText>Anukalp</SquigglyHoverText><br />
@@ -899,7 +899,7 @@ function App() {
                 </h1>
 
                 {/* Giant Quote */}
-                <div className="hero-right md:w-1/2 md:text-right">
+                <div className="hero-right lg:w-1/2 lg:text-right">
                   <h2 className="text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.9] text-black/10">
                     "Behind<br/>Every<br/>Impossible<br/>Dream,<br/>There's A<br/><span className="text-black">Dreamer.</span>"
                   </h2>
@@ -908,7 +908,7 @@ function App() {
             </div>
 
             {/* Bottom Metadata (Sits naturally at bottom, never overlaps) */}
-            <div className="w-full flex flex-col md:flex-row justify-between items-end gap-6 md:gap-0 z-10 pointer-events-none mt-8">
+            <div className="w-full flex flex-col lg:flex-row justify-between items-end gap-6 lg:gap-0 z-10 pointer-events-none mt-8">
               <div className="max-w-md">
                 <p className="hero-left text-gray-500 font-medium tracking-wide text-sm md:text-base uppercase leading-relaxed">
                   A researcher. I love capital markets and building algorithmic strategies.
@@ -920,7 +920,7 @@ function App() {
                 <p className="hero-bottom text-black font-semibold tracking-tight text-base">Open to work</p>
               </div>
 
-              <div className="flex flex-col gap-1 md:text-right">
+              <div className="flex flex-col gap-1 lg:text-right">
                 <p className="hero-right text-gray-400 font-bold tracking-widest text-xs uppercase">Location</p>
                 <p className="hero-right text-black font-semibold tracking-tight text-base">Delhi, India</p>
               </div>
@@ -960,7 +960,7 @@ function App() {
 
       {/* Footer / Contact */}
       <footer id="contact" className="w-full py-32 px-6 md:px-12 bg-[#111] bg-topography-dark text-white flex flex-col justify-between min-h-screen">
-        <div className="footer-content flex flex-col md:flex-row justify-between items-start gap-12">
+        <div className="footer-content flex flex-col lg:flex-row justify-between items-start gap-12">
           <div>
             <p className="uppercase text-sm tracking-widest text-gray-400 mb-8 flex items-center gap-4">
               <span className="w-8 h-[1px] bg-gray-400"></span>
@@ -971,7 +971,7 @@ function App() {
             </h2>
           </div>
           
-          <div className="flex flex-col gap-4 text-xl md:text-3xl font-black uppercase tracking-tighter md:text-right md:mt-24">
+          <div className="flex flex-col gap-4 text-xl md:text-3xl font-black uppercase tracking-tighter lg:text-right lg:mt-24">
             <MagneticButton href="#work" className="hover:text-gray-400 transition-colors"><SquigglyHoverText>Work</SquigglyHoverText></MagneticButton>
             <MagneticButton href="#about" className="hover:text-gray-400 transition-colors"><SquigglyHoverText>About</SquigglyHoverText></MagneticButton>
             <MagneticButton href="#contact" className="hover:text-gray-400 transition-colors"><SquigglyHoverText>Contact</SquigglyHoverText></MagneticButton>
@@ -982,16 +982,16 @@ function App() {
           <CopyEmailButton />
         </div>
 
-        <div className="footer-content mt-auto flex flex-col md:flex-row justify-between items-center md:items-end gap-12 border-t border-white/10 pt-12">
+        <div className="footer-content mt-auto flex flex-col lg:flex-row justify-between items-center lg:items-end gap-12 border-t border-white/10 pt-12">
           
           {/* Left Column */}
-          <div className="text-center md:text-left w-full md:w-1/2">
+          <div className="text-center lg:text-left w-full lg:w-1/2">
             <p className="text-gray-400 uppercase tracking-widest text-sm font-medium">Local Time</p>
             <p className="text-xl font-bold mt-1 tracking-tight">Delhi, India</p>
           </div>
           
           {/* Right Column */}
-          <div className="text-center md:text-right w-full md:w-1/2">
+          <div className="text-center lg:text-right w-full lg:w-1/2">
             <p className="text-gray-400 uppercase tracking-widest text-sm font-medium">© {new Date().getFullYear()}</p>
             <p className="text-xl font-bold mt-1 tracking-tight">Anukalp Singh</p>
           </div>
